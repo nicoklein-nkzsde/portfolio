@@ -2,12 +2,15 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // kleine Vorschau-Version (th/…, 1000 px) für Kacheln; das Original kommt erst im Vollbild
+  const th = (src) => /^(photos|media|img)\/[^?#]+\.jpe?g$/i.test(src || "") ? "th/" + src : src;
 
   /* ── Video-Quellen ── */
   const parseVideo = (src) => {
     if (!src) return null;
     let m = src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
-    if (m) return { embed: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1`, poster: `https://i.ytimg.com/vi/${m[1]}/maxresdefault.jpg` };
+    // Vorschaubild liegt lokal (media/yt-<id>.jpg), damit vor dem Klick keine Verbindung zu Google entsteht
+    if (m) return { embed: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1`, poster: `media/yt-${m[1]}.jpg`, ytId: m[1] };
     m = src.match(/instagram\.com\/(?:[\w.]+\/)?(?:reel|reels|p)\/([\w-]+)/);
     if (m) return { embed: `https://www.instagram.com/reel/${m[1]}/embed/`, ig: true };
     m = src.match(/vimeo\.com\/(?:video\/)?(\d+)/);
@@ -62,7 +65,7 @@
   const loopV = parseVideo(reel.loop);
   if (loopV) {
     const hm = $("#hero-media");
-    const ytId = loopV.poster && loopV.poster.match(/vi\/([\w-]{11})\//)?.[1];
+    const ytId = loopV.ytId;
     if (ytId) {
       // Standbild sofort, Video blendet darüber ein
       hm.innerHTML = `<img class="hero-poster" src="${esc(loopV.poster)}" alt="">` + (reduced ? "" :
@@ -170,7 +173,7 @@
           <a class="about-cta" href="mailto:nicoklein@nkzs.de">Projekt anfragen →</a>
         </div>
       </div>
-      ${rest.length ? `<section class="case-photos about-photos">${rest.map((p, k) => `<button class="cph" type="button" data-p="${k + 1}"><img src="${esc(p.src)}" alt="${esc(p.alt || "")}" loading="lazy"></button>`).join("")}</section>` : ""}
+      ${rest.length ? `<section class="case-photos about-photos">${rest.map((p, k) => `<button class="cph" type="button" data-p="${k + 1}"><img src="${esc(th(p.src))}" alt="${esc(p.alt || "")}" loading="lazy" decoding="async"></button>`).join("")}</section>` : ""}
       ${WORKS.length ? `<button class="case-next" type="button" data-next="${esc(WORKS[0].id)}"><span class="mono">Zur Arbeit</span><span class="cn-title">${esc(WORKS[0].title)} →</span></button>` : ""}`;
   };
   const renderCase = (w) => {
@@ -189,7 +192,7 @@
       if (last && last.key === key) last.items.push([p, k]); else groups.push({ key, si: p.srcInfo, items: [[p, k]] });
     });
     const phs = groups.map((g) => `<div class="case-group">${srcBar(g.si)}<section class="case-photos">${g.items.map(([p, k]) =>
-      `<button class="cph" type="button" data-p="${k}"${g.si?.post ? ` title="Doppelklick: Original-Post öffnen"` : ""}><img src="${esc(p.src)}" alt="${esc(p.alt || "")}" loading="lazy"></button>`).join("")}</section></div>`).join("");
+      `<button class="cph" type="button" data-p="${k}"${g.si?.post ? ` title="Doppelklick: Original-Post öffnen"` : ""}><img src="${esc(th(p.src))}" decoding="async" alt="${esc(p.alt || "")}" loading="lazy"></button>`).join("")}</section></div>`).join("");
     caseIn.innerHTML = `
       <div class="case-bar">
         <button class="case-back mono" type="button">← Zurück</button>
@@ -323,7 +326,7 @@
   const draw = () => {
     $("#gallery").innerHTML = shown.map((p, i) => `
       <button class="ph${p.src ? "" : " is-empty"}" type="button" data-i="${i}" style="aspect-ratio:${p.w || 3}/${p.h || 2}">
-        ${p.src ? `<img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy">` : ""}
+        ${p.src ? `<img src="${esc(th(p.src))}" alt="${esc(p.alt)}" loading="lazy" decoding="async">` : ""}
       </button>`).join("");
   };
   draw();
@@ -349,7 +352,7 @@
   const gfx = window.GRAPHICS || [];
   $("#more").innerHTML =
     gfx.map((g, i) => `<button class="tile" type="button" data-g="${i}"><img src="${esc(g.src)}" alt="" loading="lazy"><span class="tile-cap"><span class="mono">Grafik</span>${esc(g.title || "")}</span></button>`).join("") +
-    webs.map((p) => `<a class="tile" href="${esc(p.url)}" target="_blank" rel="noopener">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="tile-cap"><span class="mono">${p.cat === "app" ? "Web-App" : "Website"}</span>${esc(p.title)} ↗</span></a>`).join("");
+    webs.map((p) => `<a class="tile" href="${esc(p.url)}" target="_blank" rel="noopener">${p.img ? `<img src="${esc(th(p.img))}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="tile-cap"><span class="mono">${p.cat === "app" ? "Web-App" : "Website"}</span>${esc(p.title)} ↗</span></a>`).join("");
   $("#more").addEventListener("click", (e) => {
     const b = e.target.closest("[data-g]"); if (b) open(gfx, +b.dataset.g);
   });
@@ -364,7 +367,7 @@
   }));
   if (!ALL.length) webs.forEach((p) => ALL.push({ title: p.title, kind: "Website", thumb: p.img, href: p.url }));
   const activate = (it) => { if (it.act) it.act(); else if (it.href) window.open(it.href, "_blank", "noopener"); };
-  const thumbHTML = (it) => it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy" draggable="false" onerror="this.remove()">` : `<span class="ph-kind mono">${esc(it.kind)}</span>`;
+  const thumbHTML = (it) => it.thumb ? `<img src="${esc(th(it.thumb))}" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">` : `<span class="ph-kind mono">${esc(it.kind)}</span>`;
 
   const work = $("#work");
   const isMobile = () => matchMedia("(max-width:700px)").matches;

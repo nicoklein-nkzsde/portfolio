@@ -34,7 +34,7 @@ window.FX = (() => {
   if (!root.classList.contains("is-loading")) { finish(); }
   else {
     const loader = $("#loader"), countEl = $("#ld-count"), bar = $("#ld-bar");
-    const t0 = performance.now(), MIN = 1500, MAX = 4500;
+    const t0 = performance.now(), MIN = 1100, MAX = 3500;
     let real = 0; // echter Fortschritt 0..1
     // Nur auf das Wichtigste warten (Schriften + Hero-Standbild), nicht auf YouTube & Co.
     const poster = document.querySelector(".hero-poster");
@@ -69,14 +69,18 @@ window.FX = (() => {
     requestAnimationFrame(loop);
   }
 
-  /* ── Cursor ── */
+  /* ── Zeiger-Label ──
+     Der normale Mauszeiger bleibt immer sichtbar (fühlt sich direkt an).
+     Nur über Bildern/Videos erscheint daneben ein kleines Label (DRAG, PLAY …),
+     das ohne Verzögerung am Zeiger klebt. */
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (fine && !reduced) {
     const cur = $("#cursor"), lab = $("#cursor-label");
     root.classList.add("has-cursor");
-    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, shown = false;
-    addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; if (!shown) { shown = true; cx = x; cy = y; cur.classList.add("on"); } }, { passive: true });
-    document.addEventListener("pointerleave", () => { shown = false; cur.classList.remove("on"); });
+    let x = 0, y = 0, queued = false;
+    const place = () => { queued = false; cur.style.transform = `translate3d(${x}px,${y}px,0)`; };
+    addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; if (!queued) { queued = true; requestAnimationFrame(place); } }, { passive: true });
+    document.addEventListener("pointerleave", () => cur.classList.remove("big"));
     const labelFor = (el) => {
       if (!el || !el.closest) return null;
       if (el.closest(".lightbox")) return el.closest(".lb-nav") ? "" : el.closest("iframe,video,img") ? null : "Close";
@@ -97,17 +101,8 @@ window.FX = (() => {
     document.addEventListener("pointerover", (e) => {
       const l = labelFor(e.target);
       cur.classList.toggle("big", !!l);
-      cur.classList.toggle("hover", l === "");
       if (l) lab.textContent = l;
     });
-    document.addEventListener("pointerdown", () => cur.classList.add("press"));
-    document.addEventListener("pointerup", () => cur.classList.remove("press"));
-    const tick = () => {
-      cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
-      cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
   }
 
   return { wipe };
