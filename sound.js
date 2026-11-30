@@ -4,7 +4,7 @@
    Klick/Tap auf der Seite – vorher bleibt es still.
    ───────────────────────────────────────────────────────────── */
 window.Sound = (() => {
-  const MASTER = 0.9;
+  const MASTER = 0.5;   // Gesamtlautstärke (0–1)
   let ctx = null, out = null, noiseBuf = null, enabled = true, lastTick = 0;
   let air = null; // Grid-Rauschen
 
@@ -16,8 +16,9 @@ window.Sound = (() => {
     ctx = new AC();
     out = ctx.createGain(); out.gain.value = enabled ? MASTER : 0;
     // sanfter Kompressor, damit nichts spitz wird
-    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4;
-    out.connect(comp).connect(ctx.destination);
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -24; comp.ratio.value = 6;
+    const warm = ctx.createBiquadFilter(); warm.type = "lowpass"; warm.frequency.value = 4200; warm.Q.value = 0.5;
+    out.connect(warm).connect(comp).connect(ctx.destination);
     // 2 s rosa-ähnliches Rauschen als Rohmaterial
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     const d = noiseBuf.getChannelData(0); let b0 = 0, b1 = 0, b2 = 0;
@@ -33,24 +34,24 @@ window.Sound = (() => {
   const ready = () => ctx && enabled && ctx.state === "running";
   const noise = () => { const s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true; return s; };
 
-  /* Rad-Raste: kurzer, trockener Klick (Rauschimpuls + kleiner Ton) */
+  /* Rad-Raste: weiches, leises Holz-"Tok" */
   const tick = (pitch = 1, vol = 1) => {
     if (!ready()) return;
     const now = ctx.currentTime;
-    if (now - lastTick < 0.028) return; lastTick = now;
-    const p = pitch * (0.96 + Math.random() * 0.08);
+    if (now - lastTick < 0.05) return; lastTick = now;
+    const p = pitch * (0.97 + Math.random() * 0.06);
     const n = noise(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
-    bp.type = "bandpass"; bp.frequency.value = 3200 * p; bp.Q.value = 2.2;
+    bp.type = "bandpass"; bp.frequency.value = 1700 * p; bp.Q.value = 1.3;
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(0.32 * vol, now + 0.002);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
-    n.connect(bp).connect(g).connect(out); n.start(now, Math.random() * 1.5); n.stop(now + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.07 * vol, now + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+    n.connect(bp).connect(g).connect(out); n.start(now, Math.random() * 1.5); n.stop(now + 0.07);
     const o = ctx.createOscillator(), og = ctx.createGain();
-    o.type = "sine"; o.frequency.setValueAtTime(1700 * p, now); o.frequency.exponentialRampToValueAtTime(900 * p, now + 0.03);
+    o.type = "sine"; o.frequency.setValueAtTime(620 * p, now); o.frequency.exponentialRampToValueAtTime(380 * p, now + 0.06);
     og.gain.setValueAtTime(0.0001, now);
-    og.gain.exponentialRampToValueAtTime(0.06 * vol, now + 0.002);
-    og.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
-    o.connect(og).connect(out); o.start(now); o.stop(now + 0.05);
+    og.gain.exponentialRampToValueAtTime(0.045 * vol, now + 0.004);
+    og.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+    o.connect(og).connect(out); o.start(now); o.stop(now + 0.1);
   };
 
   /* Anschlag am Ende des Rads: tiefer, weicher Thump */
@@ -59,8 +60,8 @@ window.Sound = (() => {
     if (!ready()) return;
     const now = ctx.currentTime; if (now - lastThump < 0.25) return; lastThump = now;
     const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "sine"; o.frequency.setValueAtTime(140, now); o.frequency.exponentialRampToValueAtTime(55, now + 0.18);
-    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.35, now + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+    o.type = "sine"; o.frequency.setValueAtTime(110, now); o.frequency.exponentialRampToValueAtTime(50, now + 0.2);
+    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.11, now + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
     o.connect(g).connect(out); o.start(now); o.stop(now + 0.25);
   };
 
@@ -69,9 +70,9 @@ window.Sound = (() => {
     if (!ready()) return;
     const now = ctx.currentTime, n = noise(), f = ctx.createBiquadFilter(), g = ctx.createGain();
     f.type = "bandpass"; f.Q.value = 0.9;
-    f.frequency.setValueAtTime(up ? 400 : 2400, now); f.frequency.exponentialRampToValueAtTime(up ? 2600 : 380, now + 0.35);
-    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.22, now + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
-    n.connect(f).connect(g).connect(out); n.start(now, Math.random()); n.stop(now + 0.45);
+    f.frequency.setValueAtTime(up ? 280 : 1300, now); f.frequency.exponentialRampToValueAtTime(up ? 1300 : 260, now + 0.45);
+    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.07, now + 0.14); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+    n.connect(f).connect(g).connect(out); n.start(now, Math.random()); n.stop(now + 0.6);
   };
 
   /* Grid: dauerhaftes Luft-Rauschen, Lautstärke/Helligkeit folgt der Geschwindigkeit */
@@ -85,10 +86,10 @@ window.Sound = (() => {
       n.connect(hp).connect(lp).connect(g).connect(out); n.start();
       air = { lp, g };
     }
-    const s = Math.min(1, Math.max(0, (speed - 0.6) / 28));
+    const s = Math.sqrt(Math.min(1, Math.max(0, (speed - 0.8) / 32)));
     const t = ctx.currentTime;
-    air.g.gain.setTargetAtTime(enabled ? s * 0.5 : 0, t, 0.08);
-    air.lp.frequency.setTargetAtTime(280 + s * 2600, t, 0.08);
+    air.g.gain.setTargetAtTime(enabled ? s * 0.13 : 0, t, 0.18);
+    air.lp.frequency.setTargetAtTime(220 + s * 1000, t, 0.18);
   };
 
   const setEnabled = (on) => {
