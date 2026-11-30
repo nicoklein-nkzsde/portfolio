@@ -31,7 +31,8 @@ window.FX = (() => {
 
   /* ── Ladebildschirm ── */
   const finish = () => { root.classList.remove("is-loading"); root.classList.add("is-loaded"); };
-  if (!root.classList.contains("is-loading")) { finish(); }
+  // ohne Ladebildschirm: zwei Frames warten, damit das sanfte Einblenden trotzdem sichtbar läuft
+  if (!root.classList.contains("is-loading")) { requestAnimationFrame(() => requestAnimationFrame(finish)); }
   else {
     const loader = $("#loader"), countEl = $("#ld-count"), bar = $("#ld-bar");
     const t0 = performance.now(), MIN = 1100, MAX = 3500;

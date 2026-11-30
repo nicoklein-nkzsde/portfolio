@@ -170,7 +170,7 @@
           ${A.aka ? `<p class="about-aka mono">${esc(A.aka)}</p>` : ""}
           ${(A.text || []).map((t) => `<p class="about-p">${esc(t)}</p>`).join("")}
           ${A.facts?.length ? `<dl class="about-facts">${A.facts.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
-          <a class="about-cta" href="mailto:nicoklein@nkzs.de">Projekt anfragen →</a>
+          <a class="about-cta" href="mailto:nicoklein@kaizostudios.de">Projekt anfragen →</a>
         </div>
       </div>
       ${rest.length ? `<section class="case-photos about-photos">${rest.map((p, k) => `<button class="cph" type="button" data-p="${k + 1}"><img src="${esc(th(p.src))}" alt="${esc(p.alt || "")}" loading="lazy" decoding="async"></button>`).join("")}</section>` : ""}
