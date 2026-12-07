@@ -206,7 +206,6 @@ window.WORKS = [
       { src: "photos/bts-4.jpg", alt: "Kamera mit Gimbal im Dunkeln" },
       { src: "photos/bts-3.jpg", alt: "Kamera-Equipment im Regal" },
       { src: "photos/bts-7.jpg", alt: "Interview-Set im Büro" },
-      { src: "photos/bts-8.jpg", alt: "Spiegel-Selfie im Aufzug mit Kamera" },
     ],
     // kurze Clips: laufen stumm in Schleife, Klick = groß mit Ton
     videos: [
