@@ -228,7 +228,7 @@ main{padding:0 var(--pad)}
 .switch button.on{color:var(--t1);background:rgba(242,242,240,.1)}
 
 /* ═════════ PROJEKTSEITE ═════════ */
-.case{position:fixed;inset:0;z-index:250;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.case{position:fixed;inset:0;z-index:250;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
 .case[hidden]{display:none}
 .case-inner{max-width:1400px;margin:0 auto;padding:0 var(--pad) 40px}
 .case-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px 0;
@@ -242,7 +242,7 @@ main{padding:0 var(--pad)}
 .case-title:hover{font-weight:200}
 .case-badge{padding:5px 9px;border:1px solid rgba(242,242,240,.3);border-radius:4px;color:var(--t1)}
 /* Einblenden der Inhalte */
-.case:not([hidden]) .case-head > *,.case:not([hidden]) .case-videos,.case:not([hidden]) .case-photos{animation:caseIn 1s var(--ease) both}
+.case:not([hidden]) .case-head > *,.case:not([hidden]) .case-videos,.case:not([hidden]) .case-photos{animation:caseIn 1s var(--ease) backwards}
 .case:not([hidden]) .case-head .case-title{animation-delay:.08s}
 .case:not([hidden]) .case-videos,.case:not([hidden]) .case-photos{animation-delay:.2s}
 @keyframes caseIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
@@ -266,7 +266,7 @@ main{padding:0 var(--pad)}
 .cv-note{max-width:70ch;color:var(--t2);font-size:14px;line-height:1.6}
 .case-photos + .case-videos,.case-photos + .case-loops{margin-top:clamp(40px,8vh,80px)}
 .case-loops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--gap);margin-bottom:var(--gap);align-items:start}
-.case:not([hidden]) .case-loops{animation:caseIn 1s var(--ease) .25s both}
+.case:not([hidden]) .case-loops{animation:caseIn 1s var(--ease) .25s backwards}
 
 .case-photos{columns:2 340px;column-gap:var(--gap)}
 .cph{display:block;width:100%;margin-bottom:var(--gap);overflow:hidden;background:var(--tile);break-inside:avoid}
@@ -339,7 +339,7 @@ main{padding:0 var(--pad)}
 .is-loading .hero-foot,.is-loading .nav{opacity:0}
 
 /* ═════════ WIPE-ÜBERGANG ═════════ */
-.wipe{position:fixed;inset:0;z-index:900;background:var(--t1);pointer-events:none;transform:translateY(101%)}
+.wipe{position:fixed;inset:0;z-index:900;background:#000;pointer-events:none;transform:translateY(101%)}
 .wipe.in{transform:translateY(0);transition:transform .52s cubic-bezier(.76,0,.24,1);pointer-events:auto}
 .wipe.out{transform:translateY(-101%);transition:transform .56s cubic-bezier(.76,0,.24,1)}
 

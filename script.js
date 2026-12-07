@@ -18,8 +18,18 @@
     return { file: src };
   };
   const player = (v) => v.file
-    ? `<video src="${esc(v.file)}" controls autoplay playsinline></video>`
+    ? `<video src="${esc(v.file)}" controls autoplay playsinline preload="auto"></video>`
     : `<iframe src="${esc(v.embed)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+
+  /* ── Hintergrund-Videos: pausieren, solange Projekt oder Vollbild offen ist (sonst ruckelt/friert das Hauptvideo) ── */
+  const bgVids = () => [...document.querySelectorAll(".hero-media video, #videos video")];
+  const bgPause = () => bgVids().forEach((v) => v.pause());
+  const bgResume = () => { if (lb.hidden && $("#case").hidden) bgVids().filter((v) => v.classList.contains("hero-vid")).forEach((v) => v.play().catch(() => {})); };
+  // Immer nur ein Video mit Ton gleichzeitig: startet eins, halten alle anderen an
+  document.addEventListener("play", (e) => {
+    const t = e.target; if (t.tagName !== "VIDEO" || t.muted) return;
+    document.querySelectorAll("video").forEach((v) => { if (v !== t && !v.paused) v.pause(); });
+  }, true);
 
   /* ── Lightbox ── */
   const lb = $("#lightbox"), stage = $("#lb-stage"), cap = $("#lb-cap");
@@ -43,8 +53,8 @@
     const now = Date.now(); if (now - lastTap < 300) { e.preventDefault(); lbPost(); lastTap = 0; } else lastTap = now;
   });
   const S = window.Sound || { tick() {}, thump() {}, whoosh() {}, grid() {} };
-  const open = (list, i) => { items = list; idx = Math.max(0, i); render(); lb.hidden = false; document.body.classList.add("locked"); S.whoosh(true); };
-  const close = () => { lb.hidden = true; stage.innerHTML = ""; if ($("#case").hidden) document.body.classList.remove("locked"); S.whoosh(false); };
+  const open = (list, i) => { bgPause(); items = list; idx = Math.max(0, i); render(); lb.hidden = false; document.body.classList.add("locked"); S.whoosh(true); };
+  const close = () => { lb.hidden = true; stage.innerHTML = ""; if ($("#case").hidden) document.body.classList.remove("locked"); S.whoosh(false); bgResume(); };
   const step = (d) => { idx = (idx + d + items.length) % items.length; render(); S.tick(1.1); };
   lb.querySelector(".lb-close").onclick = close;
   lb.querySelector(".lb-prev").onclick = () => step(-1);
@@ -208,7 +218,7 @@
         <span class="mono">Nächstes Projekt</span><span class="cn-title">${esc(next.title)} →</span></button>` : ""}`;
   };
   const showCase = (w, photo) => {
-    renderCase(w); caseOpen = w;
+    bgPause(); renderCase(w); caseOpen = w;
     caseEl.hidden = false; caseEl.scrollTop = 0; document.body.classList.add("locked");
     if (photo != null) setTimeout(() => open(w.photos, photo), 350);
   };
@@ -218,7 +228,7 @@
     S.whoosh(true);
     if (opts.instant || !window.FX) showCase(w, opts.photo); else window.FX.wipe(() => showCase(w, opts.photo));
   };
-  const hideCase = () => { caseEl.hidden = true; caseIn.innerHTML = ""; caseOpen = null; if (lb.hidden) document.body.classList.remove("locked"); };
+  const hideCase = () => { caseEl.hidden = true; caseIn.innerHTML = ""; caseOpen = null; if (lb.hidden) document.body.classList.remove("locked"); bgResume(); };
   const closeCase = () => {
     if (!caseOpen) return;
     S.whoosh(false);
