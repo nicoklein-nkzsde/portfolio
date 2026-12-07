@@ -306,12 +306,14 @@ window.ABOUT = {
   text: [
     "Ich bin Nico – Fotograf und Videograf aus Gießen. Unter dem Namen KaizoStudios fotografiere und filme ich zwischen Gießen und Frankfurt für Artists, Marken und Events.",
     "Meine Arbeit reicht vom Album-Trailer für Soufian über Dokumentationen bis zu Produkt-, Event- und Corporate-Fotografie. Bei Knumox habe ich als Videograf mit Schwerpunkt Fotografie gearbeitet – heute bin ich mit KaizoStudios selbst unterwegs.",
+    "Gedreht wird auf meiner Lumix S5IIX – und je nach Projekt miete ich das passende Setup dazu: Sony FX3, Cine-Optiken wie die DZOFilm Arles Primes und auf Wunsch mit Focus Puller am Set.",
   ],
   facts: [
     ["Basis", "Gießen / Frankfurt"],
     ["Fokus", "Foto & Film"],
     ["Referenz", "Soufian — Kompass · 250K+ Views"],
-    ["Kamera", "Sony FX3 · Sony a7 IV"],
+    ["Kamera", "Panasonic Lumix S5IIX"],
+    ["Je nach Dreh", "Sony FX3 · DZOFilm Arles Primes · Focus Puller"],
   ],
   photos: [
     { src: "photos/nico-1.jpg", alt: "Nico mit Kamera" },
