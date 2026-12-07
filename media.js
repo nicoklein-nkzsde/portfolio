@@ -84,7 +84,7 @@ window.WORKS = [
   {
     id: "bosbach",
     title: "Heinz Bosbach — Dokumentation",
-    type: "Dokumentation · Kamera & Color · Sony FX3",
+    type: "Dokumentation · Kamera & Color · Sony FX3 · ProRes RAW",
     badge: "4K",
     cat: "Doku",
     cover: "photos/bosbach-doku-2.jpg",
