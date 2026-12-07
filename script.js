@@ -10,7 +10,7 @@
     if (!src) return null;
     let m = src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
     // Vorschaubild liegt lokal (media/yt-<id>.jpg), damit vor dem Klick keine Verbindung zu Google entsteht
-    if (m) return { embed: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1`, poster: `media/yt-${m[1]}.jpg`, ytId: m[1] };
+    if (m) return { embed: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&enablejsapi=1`, poster: `media/yt-${m[1]}.jpg`, ytId: m[1] };
     m = src.match(/instagram\.com\/(?:[\w.]+\/)?(?:reel|reels|p)\/([\w-]+)/);
     if (m) return { embed: `https://www.instagram.com/reel/${m[1]}/embed/`, ig: true };
     m = src.match(/vimeo\.com\/(?:video\/)?(\d+)/);
@@ -25,6 +25,30 @@
   const bgVids = () => [...document.querySelectorAll(".hero-media video, #videos video")];
   const bgPause = () => bgVids().forEach((v) => v.pause());
   const bgResume = () => { if (lb.hidden && $("#case").hidden) bgVids().filter((v) => v.classList.contains("hero-vid")).forEach((v) => v.play().catch(() => {})); };
+  // Start-Lautstärke: Videos mit Ton beginnen bei 50 % statt 100 %
+  const START_VOL = 0.5;
+  document.addEventListener("play", (e) => {
+    const t = e.target; if (t.tagName !== "VIDEO" || t.muted || t.dataset.vol) return;
+    t.dataset.vol = "1"; t.volume = START_VOL; // nur beim ersten Start, danach gilt der Regler
+  }, true);
+  // YouTube & Vimeo: Lautstärke per Nachricht an den Player setzen (ein paar Versuche, bis er bereit ist)
+  document.addEventListener("load", (e) => {
+    const f = e.target; if (f.tagName !== "IFRAME" || f.classList.contains("hero-yt") || /mute=1/.test(f.src)) return;
+    const yt = /youtube(-nocookie)?\.com\/embed\/.*enablejsapi=1/.test(f.src), vm = /player\.vimeo\.com/.test(f.src);
+    if (!yt && !vm) return;
+    let n = 0;
+    const send = () => {
+      if (!f.isConnected || n++ > 10) return;
+      try {
+        if (yt) {
+          f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1 }), "*");
+          f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "setVolume", args: [START_VOL * 100] }), "*");
+        } else f.contentWindow.postMessage(JSON.stringify({ method: "setVolume", value: START_VOL }), "*");
+      } catch {}
+      setTimeout(send, 400);
+    };
+    send();
+  }, true);
   // Immer nur ein Video mit Ton gleichzeitig: startet eins, halten alle anderen an
   document.addEventListener("play", (e) => {
     const t = e.target; if (t.tagName !== "VIDEO" || t.muted) return;
