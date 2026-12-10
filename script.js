@@ -97,7 +97,7 @@
   /* ── Hero ── */
   const reel = window.SHOWREEL || {};
   const loopV = parseVideo(reel.loop);
-  if (loopV) {
+  if (loopV && !$("#hero-media video")) {
     const hm = $("#hero-media");
     const ytId = loopV.ytId;
     if (ytId) {
@@ -119,8 +119,8 @@
   if (reel.credit) $("#hero-credit").textContent = reel.credit;
   const reelV = parseVideo(reel.full);
   $("#reel-btn").addEventListener("click", () => (reelV ? open([{ video: reelV }], 0) : $("#film").scrollIntoView({ behavior: "smooth" })));
-  if (!reduced) {
-    const wm = $(".wordmark");
+  const wm = $(".wordmark");
+  if (!reduced && wm) {
     addEventListener("scroll", () => {
       const y = scrollY, h = innerHeight;
       if (y > h) return;

@@ -60,7 +60,8 @@ html:not(.is-loading):not(.is-loaded) .logo .lg-a,html:not(.is-loading):not(.is-
 .hero-yt.on{opacity:1}
 .hero-media.has-media + .hero-shade{background:linear-gradient(180deg,rgba(5,5,6,.55) 0%,rgba(5,5,6,.15) 35%,rgba(5,5,6,.2) 60%,rgba(5,5,6,.95) 100%)}
 .vbadge{position:absolute;z-index:2;top:clamp(12px,1.6vw,20px);left:clamp(14px,2vw,24px);color:var(--t1);padding:5px 9px;border:1px solid rgba(242,242,240,.3);border-radius:4px;background:rgba(5,5,6,.6)}
-.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,5,6,.35) 0%,rgba(5,5,6,.1) 40%,rgba(5,5,6,.85) 100%)}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.55) 100%)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* Startbild: ruhiger, zentrierter Schriftzug, blendet weich aus der Unschärfe ein */
 .hero{align-items:center;text-align:center}
 .wordmark{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2vw,22px);will-change:transform,opacity}
