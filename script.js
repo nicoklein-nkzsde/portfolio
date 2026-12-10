@@ -210,6 +210,52 @@
       ${rest.length ? `<section class="case-photos about-photos">${rest.map((p, k) => `<button class="cph" type="button" data-p="${k + 1}"><img src="${esc(th(p.src))}" alt="${esc(p.alt || "")}" loading="lazy" decoding="async"></button>`).join("")}</section>` : ""}
       ${WORKS.length ? `<button class="case-next" type="button" data-next="${esc(WORKS[0].id)}"><span class="mono">Zur Arbeit</span><span class="cn-title">${esc(WORKS[0].title)} →</span></button>` : ""}`;
   };
+  /* ── Startseite (Liste): Über mich direkt nach den Videos, danach Social Media ── */
+  const ST = window.STATS || [], SO = window.SOCIAL;
+  const aboutSec = $("#ueber");
+  if (aboutSec && A) {
+    const lead = (A.photos || [])[0];
+    aboutSec.innerHTML = `
+      <h2 class="label"><span>02</span> Über mich</h2>
+      <div class="about-wrap about-inline">
+        ${lead ? `<div class="about-lead"><img src="${esc(th(lead.src))}" alt="${esc(lead.alt || "")}" loading="lazy" decoding="async"></div>` : ""}
+        <div class="about-text">
+          <p class="mono">${esc(A.kicker || "")}</p>
+          <h3 class="case-title">${esc(A.name)}</h3>
+          ${A.aka ? `<p class="about-aka mono">${esc(A.aka)}</p>` : ""}
+          ${(A.text || []).map((t) => `<p class="about-p">${esc(t)}</p>`).join("")}
+          ${A.facts?.length ? `<dl class="about-facts">${A.facts.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+          <a class="about-cta" href="#p/ueber">Mehr über mich →</a>
+        </div>
+      </div>
+      ${ST.length ? `<div class="stats">${ST.map(([n, l]) => `<div class="stat"><span class="stat-n">${esc(n)}</span><span class="stat-l mono">${esc(l)}</span></div>`).join("")}</div>` : ""}`;
+  }
+  const socSec = $("#social");
+  if (socSec && SO) {
+    const max = Math.max(...SO.reels.map((r) => r[1]));
+    const fmt = (n) => n.toLocaleString("de-DE");
+    socSec.innerHTML = `
+      <div class="label-row">
+        <h2 class="label"><span>03</span> Social Media</h2>
+        <a class="soc-link mono" href="${esc(SO.url)}" target="_blank" rel="noopener">@${esc(SO.handle)} ↗</a>
+      </div>
+      <div class="soc">
+        <div class="soc-head">
+          <p class="mono soc-tag">${esc(SO.tag)}</p>
+          <h3 class="soc-client">${esc(SO.client)}</h3>
+          <p class="about-p">${esc(SO.text)}</p>
+        </div>
+        <div class="soc-kpis">
+          ${SO.kpis.map(([n, l, d]) => `<div class="soc-kpi"><span class="stat-n">${esc(n)}</span><span class="stat-l mono">${esc(l)}</span><span class="soc-delta mono">${esc(d)}</span></div>`).join("")}
+          <p class="soc-period mono">Instagram · ${esc(SO.period)} · Veränderung zum Vorzeitraum</p>
+        </div>
+        <ol class="soc-reels">
+          <li class="soc-rh mono"><span>Top-Reels</span><span>Views</span></li>
+          ${SO.reels.map(([t, n]) => `<li><span class="soc-rt">${esc(t)}</span><span class="soc-bar"><i style="width:${(n / max * 100).toFixed(1)}%"></i></span><span class="soc-rn">${fmt(n)}</span></li>`).join("")}
+        </ol>
+      </div>`;
+  }
+
   const renderCase = (w) => {
     if (w.about) return renderAbout(w);
     const i = WORKS.indexOf(w), next = WORKS[(i + 1) % WORKS.length];
@@ -509,7 +555,7 @@
     view = v; work.dataset.view = v;
     sw.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
     if (v === "grid") { buildGrid(); placeGrid(); }
-    if (save) try { localStorage.setItem("kaizo-view", v); } catch {}
+    if (save) try { localStorage.setItem("kaizo-view2", v); } catch {}
   };
   sw.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
@@ -518,8 +564,13 @@
     const go = () => { setView(b.dataset.view, true); work.scrollIntoView({ behavior: "auto" }); };
     window.FX ? window.FX.wipe(go) : go();
   });
-  let saved = null; try { saved = localStorage.getItem("kaizo-view"); } catch {}
-  setView(saved || (isMobile() ? "wheel" : "grid"));
+  let saved = null; try { saved = localStorage.getItem("kaizo-view2"); } catch {}
+  setView(saved || "list"); // Kunden landen zuerst in der Liste: Videos, dann Über mich
+  // "Social" in der Navigation: immer in die Liste wechseln und hinscrollen
+  document.querySelectorAll('a[href="#social"]').forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault(); if (view !== "list") setView("list", true);
+    requestAnimationFrame(() => $("#social").scrollIntoView({ behavior: "smooth" }));
+  }));
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => view === "grid" && (buildGrid(), placeGrid()), 150); });
 
   // Umschalter nur zeigen, solange man im Arbeiten-Bereich ist

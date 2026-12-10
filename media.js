@@ -298,19 +298,51 @@ window.WORKS = [
 
 /* WER BIN ICH — eigene Seite (Link: …/portfolio/#p/ueber, oben im Menü "Über")
    text = Absätze. Einfach umschreiben/ergänzen. */
+/* ZAHLEN — erscheinen unter "Über mich" (Startseite, Liste) */
+window.STATS = [
+  ["2,5 Mio.+", "Views auf meinen Videos"],   // Soufian: TikTok 409K + 567K + 465K, Instagram 474K, YouTube 440K · plus Kartbahn
+  ["Seit 2018", "hinter der Kamera"],
+  ["+211 %", "Views für Kartbahn Heuchelheim"],
+];
+
+/* SOCIAL MEDIA — Stammkunde Kartbahn Heuchelheim (Zahlen aus Instagram Insights) */
+window.SOCIAL = {
+  client: "Kartbahn Heuchelheim",
+  tag: "Stammkunde · Social Media komplett",
+  handle: "kartbahnheuchelheim",
+  url: "https://www.instagram.com/kartbahnheuchelheim/",
+  text: "Von einem fast toten Profil zu einem Account, der sich sehen lässt. Konzept, Dreh, Schnitt und Posting komplett aus einer Hand – regelmäßig neue Reels rund um den Aufbau der Kartbahn.",
+  period: "10.09. – 10.12.2026",
+  kpis: [
+    ["150,9K", "Views", "+211 %"],
+    ["36,4K", "Reichweite", "+36 %"],
+    ["5K", "Interaktionen", "+57 %"],
+  ],
+  // Top-Reels nach Views
+  reels: [
+    ["Bei uns gibt es einiges zu entdecken", 22972],
+    ["Es geht endlich los!", 21924],
+    ["Heute nehmen wir euch mit", 7822],
+    ["Jetzt wird's ernst – Dreh ist im Kasten", 6782],
+    ["Bei uns wird nicht nur an der Rennstrecke gearbeitet", 6186],
+    ["Was kostet eigentlich eine Kartbahn?", 5562],
+  ],
+};
+
 window.ABOUT = {
   kicker: "Wer bin ich",
   name: "Nico Klein",
   aka: "aka KaizoStudios",
   text: [
     "Ich bin Nico – Fotograf und Videograf aus Gießen. Unter dem Namen KaizoStudios fotografiere und filme ich zwischen Gießen und Frankfurt für Artists, Marken und Events.",
-    "Meine Arbeit reicht vom Album-Trailer für Soufian über Dokumentationen bis zu Produkt-, Event- und Corporate-Fotografie. Bei Knumox habe ich als Videograf mit Schwerpunkt Fotografie gearbeitet – heute bin ich mit KaizoStudios selbst unterwegs.",
+    "Hinter der Kamera stehe ich seit 2018 – die Grundlagen der Fotografie habe ich in zwei Jahren Fotografen-Ausbildung gelernt. Meine Arbeit reicht vom Album-Trailer für Soufian über Dokumentationen bis zu Produkt-, Event- und Corporate-Fotografie. Bei Knumox habe ich als Videograf mit Schwerpunkt Fotografie gearbeitet – heute bin ich mit KaizoStudios selbst unterwegs.",
     "Gedreht wird auf meiner Lumix S5IIX – und je nach Projekt miete ich das passende Setup dazu: Sony FX3, Cine-Optiken wie die DZOFilm Arles Primes und auf Wunsch mit Focus Puller am Set.",
   ],
   facts: [
     ["Basis", "Gießen / Frankfurt"],
     ["Fokus", "Foto & Film"],
-    ["Referenz", "Soufian — Kompass · 250K+ Views"],
+    ["Referenz", "Soufian — Kompass · 2,3 Mio.+ Views"],
+    ["Erfahrung", "Seit 2018 hinter der Kamera"],
     ["Kamera", "Panasonic Lumix S5IIX"],
     ["Je nach Dreh", "Sony FX3 · DZOFilm Arles Primes · Focus Puller"],
   ],
