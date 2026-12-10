@@ -447,3 +447,50 @@ html #kz-ld .kz-d{margin-left:.03em;margin-right:.05em}
 
 .cv-notelink{color:var(--t1);border-bottom:1px solid var(--t3);white-space:nowrap}
 .cv-notelink:hover{border-color:var(--t1)}
+
+/* So arbeite ich – beim Scrollen */
+.proc{grid-column:1/-1;margin-top:clamp(56px,8vw,110px);display:flex;flex-direction:column;gap:clamp(28px,4vw,48px)}
+.proc-head{display:flex;flex-direction:column;gap:14px;max-width:640px}
+.proc-title{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(26px,3.4vw,48px);line-height:1.02}
+.proc-title-sm{font-size:clamp(20px,2.4vw,32px)}
+.proc-steps{position:relative;list-style:none;display:flex;flex-direction:column;gap:clamp(22px,3vw,36px);padding-left:52px;max-width:760px}
+.proc-line{position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.proc-line i{position:absolute;inset:0;background:var(--t1);transform-origin:top;transform:scaleY(0)}
+.proc-step{position:relative;display:flex;flex-direction:column;gap:6px}
+.proc-dot{position:absolute;left:-52px;top:-2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--t3);font-family:'JetBrains Mono',monospace;font-size:12px;transition:background .6s,color .6s,border-color .6s}
+.proc-step.in .proc-dot{background:var(--t1);color:var(--bg);border-color:var(--t1)}
+.proc-when{color:var(--t3);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.proc-step h4{font-family:'Archivo',sans-serif;font-stretch:115%;font-weight:700;font-size:clamp(18px,1.8vw,24px);line-height:1.15}
+.proc-step p{color:var(--t2);font-size:15.5px;line-height:1.6;max-width:56ch}
+.proc-proof{border-left:2px solid #7ee0a1;padding:6px 0 6px 16px;font-size:clamp(16px,1.5vw,20px);line-height:1.5;max-width:640px}
+.proc-cmp{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);width:100%;max-width:860px}
+.cmp-col{border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:12px}
+.cmp-col .mono{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--t3)}
+.cmp-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:15px;line-height:1.4}
+.cmp-cheap li{color:var(--t3);padding-left:20px;position:relative}
+.cmp-cheap li::before{content:"–";position:absolute;left:0}
+.cmp-me{border-color:var(--t2);background:rgba(242,242,240,.04)}
+.cmp-me .mono{color:var(--t1)}
+.cmp-me li{padding-left:20px;position:relative}
+.cmp-me li::before{content:"✓";position:absolute;left:0;color:#7ee0a1}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.proc-step.rv{transition-delay:.05s}
+@media (max-width:640px){
+  .proc{margin-top:52px;gap:30px}
+  .proc-steps{padding-left:44px;gap:24px}
+  .proc-dot{left:-44px;width:28px;height:28px;font-size:11px}
+  .proc-line{left:13px}
+  .proc-step p{font-size:14.5px}
+  .cmp{grid-template-columns:1fr}
+  .cmp-cheap{order:2}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (min-width:900px){
+  .proc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,80px);row-gap:clamp(40px,5vw,64px);align-items:start}
+  .proc-head{grid-row:1 / span 2}
+  .proc-steps{grid-column:2}
+  .proc-proof{grid-column:2}
+  .proc-cmp{grid-column:1/-1}
+}

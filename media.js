@@ -330,6 +330,25 @@ window.SOCIAL = {
   ],
 };
 
+/* SO ARBEITE ICH — erscheint unter Social Media, Schritt für Schritt beim Scrollen */
+window.PROCESS = {
+  title: "Warum 6 Monate?",
+  intro: "Reichweite ist kein Zufall. Ein Account wächst, wenn der Algorithmus versteht, für wen er ist – und das braucht Tests, Daten und Zeit. Deshalb arbeite ich mit mindestens 6 Monaten Laufzeit.",
+  steps: [
+    ["Monat 1", "Analyse & Konzept", "Profil, Zielgruppe und Wettbewerb anschauen. Daraus entstehen Formate, Themen und ein Redaktionsplan."],
+    ["Monat 1–2", "Test-Reels", "Pro Idee mehrere Varianten: andere Hooks, andere Längen. Als Test-Reels laufen sie erst an Nicht-Follower – so sehen wir, was Leute stoppt, bevor es dein Profil prägt."],
+    ["Laufend", "A/B-Vergleich", "Gleiche Idee, anderer Einstieg, anderes Cover, anderer Text. Entscheidungen kommen aus den Zahlen, nicht aus dem Bauchgefühl."],
+    ["Ab Monat 3", "Hauptvideos", "Was in den Tests funktioniert, wird richtig produziert – mit Cinema-Setup, sauberem Ton und Color Grading."],
+    ["Jeden Monat", "Auswerten & nachschärfen", "Views, Reichweite, Profilaufrufe, Link-Klicks. Was zieht, wird ausgebaut, was nicht zieht, fliegt raus."],
+  ],
+  proof: "Bei der Kartbahn waren die ersten Wochen flach – danach kamen die Ausreißer mit über 20.000 Views pro Reel.",
+  compare: {
+    title: "Warum nicht einfach der günstige Videograf?",
+    cheap: ["Dreht, was du sagst", "Postet und hofft", "Ein Video pro Idee", "Kein Blick auf die Zahlen"],
+    me: ["Konzept aus Daten", "Testet, bevor groß produziert wird", "Mehrere Varianten pro Idee", "Monatliche Auswertung", "Dreh, Schnitt und Posting aus einer Hand"],
+  },
+};
+
 window.ABOUT = {
   kicker: "Wer bin ich",
   name: "Nico Klein",

@@ -253,7 +253,38 @@
           <li class="soc-rh mono"><span>Top-Reels</span><span>Views</span></li>
           ${SO.reels.map(([t, n]) => `<li><span class="soc-rt">${esc(t)}</span><span class="soc-bar"><i style="width:${(n / max * 100).toFixed(1)}%"></i></span><span class="soc-rn">${fmt(n)}</span></li>`).join("")}
         </ol>
-      </div>`;
+      </div>
+      ${window.PROCESS ? (() => { const P = window.PROCESS; return `
+      <div class="proc" id="proc">
+        <div class="proc-head rv">
+          <p class="mono soc-tag">So arbeite ich</p>
+          <h3 class="proc-title">${esc(P.title)}</h3>
+          <p class="about-p">${esc(P.intro)}</p>
+        </div>
+        <ol class="proc-steps">
+          <span class="proc-line" aria-hidden="true"><i id="proc-fill"></i></span>
+          ${P.steps.map(([when, t, d], i) => `<li class="proc-step rv"><span class="proc-dot" aria-hidden="true">${i + 1}</span><span class="proc-when mono">${esc(when)}</span><h4>${esc(t)}</h4><p>${esc(d)}</p></li>`).join("")}
+        </ol>
+        ${P.proof ? `<p class="proc-proof rv">${esc(P.proof)}</p>` : ""}
+        ${P.compare ? `<div class="proc-cmp rv">
+          <h3 class="proc-title proc-title-sm">${esc(P.compare.title)}</h3>
+          <div class="cmp">
+            <div class="cmp-col cmp-cheap"><p class="mono">Günstiger Videograf</p><ul>${P.compare.cheap.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+            <div class="cmp-col cmp-me"><p class="mono">Kaizo Studios</p><ul>${P.compare.me.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          </div>
+          <a class="about-cta" href="mailto:nicoklein@kaizostudios.de">Projekt anfragen →</a>
+        </div>` : ""}
+      </div>`; })() : ""}`;
+    // Schritte beim Scrollen einblenden, Linie füllt sich mit
+    const rvs = socSec.querySelectorAll(".rv");
+    if (reduced || !("IntersectionObserver" in window)) rvs.forEach((el) => el.classList.add("in"));
+    else {
+      const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io2.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+      rvs.forEach((el) => io2.observe(el));
+      const steps = socSec.querySelector(".proc-steps"), fill = $("#proc-fill");
+      const prog = () => { const r = steps.getBoundingClientRect(), p = (innerHeight * 0.7 - r.top) / r.height; fill.style.transform = `scaleY(${Math.max(0, Math.min(1, p))})`; };
+      addEventListener("scroll", prog, { passive: true }); prog();
+    }
   }
 
   const renderCase = (w) => {
