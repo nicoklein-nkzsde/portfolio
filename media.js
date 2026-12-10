@@ -319,7 +319,7 @@ window.SOCIAL = {
     ["36,4K", "Reichweite", "+36 %"],
     ["5K", "Interaktionen", "+57 %"],
   ],
-  // Top-Reels nach Views
+  // Top-Reels nach Views: [Titel, Views, Link zum Reel]
   reels: [
     ["Bei uns gibt es einiges zu entdecken", 22972],
     ["Es geht endlich los!", 21924],

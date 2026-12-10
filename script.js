@@ -251,7 +251,7 @@
         </div>
         <ol class="soc-reels">
           <li class="soc-rh mono"><span>Top-Reels</span><span>Views</span></li>
-          ${SO.reels.map(([t, n]) => `<li><span class="soc-rt">${esc(t)}</span><span class="soc-bar"><i style="width:${(n / max * 100).toFixed(1)}%"></i></span><span class="soc-rn">${fmt(n)}</span></li>`).join("")}
+          ${SO.reels.map(([t, n, url]) => { const tag = url ? `a href="${esc(url)}" target="_blank" rel="noopener"` : "span"; return `<li><${tag} class="soc-rt">${esc(t)}${url ? ' <span class="soc-go">↗</span>' : ""}</${url ? "a" : "span"}><span class="soc-bar"><i style="width:${(n / max * 100).toFixed(1)}%"></i></span><span class="soc-rn">${fmt(n)}</span></li>`; }).join("")}
         </ol>
       </div>
       ${window.PROCESS ? (() => { const P = window.PROCESS; return `

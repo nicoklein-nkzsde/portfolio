@@ -494,3 +494,4 @@ html #kz-ld .kz-d{margin-left:.03em;margin-right:.05em}
   .proc-proof{grid-column:2}
   .proc-cmp{grid-column:1/-1}
 }
+a.soc-rt{text-decoration:none}a.soc-rt:hover{text-decoration:underline;text-underline-offset:3px}.soc-go{color:var(--t3);font-size:12px}
