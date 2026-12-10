@@ -190,7 +190,7 @@
         <span class="vplay" aria-hidden="true">${v.loop ? "⤢" : "▶"}</span>
       </button>
       ${v.label || v.mitarbeit ? `<figcaption class="cv-cap">${v.mitarbeit ? `<span class="cv-tag mono">Mitarbeit</span>` : ""}${v.label ? `<span class="mono">${esc(v.label)}</span>` : ""}</figcaption>` : ""}
-      ${v.note ? `<p class="cv-note">${esc(v.note)}</p>` : ""}
+      ${v.note ? `<p class="cv-note">${esc(v.note)}${v.noteLink ? ` <a class="cv-notelink" href="${esc(v.noteLink.url)}" target="_blank" rel="noopener">${esc(v.noteLink.label)} ↗</a>` : ""}</p>` : ""}
     </figure>`;
   const renderAbout = (w) => {
     const [lead, ...rest] = w.photos;
@@ -223,7 +223,7 @@
           <p class="mono">${esc(A.kicker || "")}</p>
           <h3 class="case-title">${esc(A.name)}</h3>
           ${A.aka ? `<p class="about-aka mono">${esc(A.aka)}</p>` : ""}
-          ${(A.text || []).map((t) => `<p class="about-p">${esc(t)}</p>`).join("")}
+          ${(A.text || []).map((t, i) => `<p class="about-p${i ? " about-extra" : ""}">${esc(t)}</p>`).join("")}
           ${A.facts?.length ? `<dl class="about-facts">${A.facts.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
           <a class="about-cta" href="#p/ueber">Mehr über mich →</a>
         </div>
@@ -381,7 +381,7 @@
           <span class="atitle">${esc(a.title)}</span>
           ${a.context ? `<span class="acontext mono">${esc(a.context)}</span>` : ""}
           <span class="arole"><span class="mono">Meine Rolle</span> ${esc(a.role)}</span>
-          ${a.credit ? `<span class="acredit mono">${esc(a.credit)}</span>` : ""}
+          ${a.credit ? `<span class="acredit mono">${esc(a.credit)}${a.creditLink ? ` <a class="cv-notelink" href="${esc(a.creditLink.url)}" target="_blank" rel="noopener">${esc(a.creditLink.label)} ↗</a>` : ""}</span>` : ""}
         </span>
       </button>`;
     }).join("");
@@ -436,6 +436,18 @@
   $("#more").addEventListener("click", (e) => {
     const b = e.target.closest("[data-g]"); if (b) open(gfx, +b.dataset.g);
   });
+
+  /* ── Handy: lange Bereiche kürzen, Rest per Knopf ── */
+  const moreBtn = (sec, box, label) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "show-more mono";
+    const upd = () => { const n = $(box).children.length; b.textContent = `${label} (${n}) ↓`; };
+    upd(); new MutationObserver(upd).observe($(box), { childList: true });
+    b.addEventListener("click", () => { $(sec).classList.add("all"); b.remove(); });
+    $(box).after(b);
+  };
+  moreBtn("#foto", "#gallery", "Alle Fotos zeigen");
+  moreBtn("#mehr", "#more", "Alle Projekte zeigen");
 
   /* ═════════ INDEX: GRID / WHEEL / LIST ═════════ */
   // Grid & Wheel: ein Eintrag pro Projekt (Web & Grafik stehen unten in der Liste)

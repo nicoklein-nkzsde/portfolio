@@ -410,3 +410,40 @@ html #kz-ld .kz-d{margin-left:.03em;margin-right:.05em}
 .soc-rn{font-family:'JetBrains Mono',monospace;font-size:13px;text-align:right;white-space:nowrap}
 @media (max-width:800px){.soc{grid-template-columns:1fr}.soc-reels li{grid-template-columns:minmax(0,1fr) 9ch;row-gap:8px}.soc-bar{grid-column:1/-1;grid-row:2}}
 @media (max-width:480px){.soc-kpis{grid-template-columns:1fr 1fr 1fr}.soc-kpi .stat-n{font-size:24px}}
+
+/* ── Handy: ruhiger, kürzer, nichts überladen ── */
+.show-more{display:none}
+@media (max-width:640px){
+  .switch{display:none!important}
+  .section{padding-top:72px}
+  .label{font-size:30px;margin-bottom:18px}
+  /* Über mich */
+  .about-inline{gap:22px}
+  .about-inline .about-lead{aspect-ratio:1/1;max-height:none}
+  .about-inline .about-lead img{object-position:50% 35%}
+  .about-inline .case-title{font-size:40px}
+  .about-inline .about-p{font-size:15.5px}
+  .about-inline .about-extra{display:none}
+  .about-inline .about-facts{gap:14px 18px}
+  .about-inline .about-facts > div:nth-child(2),.about-inline .about-facts > div:nth-child(6){display:none}
+  .stats{grid-template-columns:1fr;margin-top:28px}
+  .stat{flex-direction:row;justify-content:space-between;align-items:baseline;padding:16px 0;text-align:left}
+  .stat + .stat{border-top:1px solid var(--line)}
+  .stat-n{font-size:26px}
+  .stat-l{font-size:10px;text-align:right;max-width:52%}
+  /* Social Media */
+  .soc-reels li:nth-child(n+6){display:none}
+  .soc-head .about-p{font-size:15.5px}
+  /* Foto: 2 Spalten, erst 10 Bilder */
+  .gallery{columns:2}
+  #foto:not(.all) .gallery > .ph:nth-child(n+11){display:none}
+  /* Web & Grafik: 2 Spalten, erst 6 */
+  .more{grid-template-columns:1fr 1fr}
+  .tile-cap{left:10px;right:10px;bottom:8px;font-size:13px}
+  #mehr:not(.all) .more > .tile:nth-child(n+7){display:none}
+  .show-more{display:block;width:100%;margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:10px;color:var(--t1);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  .all .show-more{display:none}
+}
+
+.cv-notelink{color:var(--t1);border-bottom:1px solid var(--t3);white-space:nowrap}
+.cv-notelink:hover{border-color:var(--t1)}
